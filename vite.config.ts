@@ -367,6 +367,7 @@ export default defineConfig(({ mode }) => {
   const wpUser = env.WP_MEDIA_USERNAME || FALLBACKS.WP_MEDIA_USERNAME;
   const wpAppPassword = env.WP_APP_PASSWORD || FALLBACKS.WP_APP_PASSWORD;
   const wpBaseUrl = env.VITE_WP_URL || env.WP_BASE_URL || FALLBACKS.WP_BASE_URL;
+  const basePath = env.VITE_BASE_PATH?.trim() || '/';
 
   const wcAuth = `Basic ${Buffer.from(`${wcKey}:${wcSecret}`).toString('base64')}`;
   const wpAuth =
@@ -383,6 +384,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),

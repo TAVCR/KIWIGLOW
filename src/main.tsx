@@ -5,7 +5,8 @@ import { StorefrontPage } from './components/StorefrontPage';
 import './style.css';
 
 const path = window.location.pathname.toLowerCase();
-const isShopRoute = path === '/shop' || path === '/shop/';
+const isGithubPagesHost = window.location.hostname.toLowerCase().endsWith('github.io');
+const isShopRoute = isGithubPagesHost || path === '/shop' || path === '/shop/';
 const LANDING_FONT_PRESET: 'a' | 'b' = 'a';
 
 if (isShopRoute) {
