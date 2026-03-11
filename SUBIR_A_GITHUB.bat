@@ -34,6 +34,25 @@ if "%REMOTE_URL%"=="" (
   exit /b 1
 )
 
+set /p GH_TOKEN=Pegue un GitHub Token con permisos de crear repos ^(scope repo^): 
+if "%GH_TOKEN%"=="" (
+  echo [ERROR] Token vacio.
+  pause
+  exit /b 1
+)
+
+set /p VISIBILITY=Visibilidad del repo ^(private/public, default private^): 
+if "%VISIBILITY%"=="" set "VISIBILITY=private"
+
+echo.
+echo [0/2] Verificando/creando repo remoto...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PROJECT%\crear_repo_github.ps1" -RemoteUrl "%REMOTE_URL%" -Token "%GH_TOKEN%" -Visibility "%VISIBILITY%"
+if errorlevel 1 (
+  echo [ERROR] No se pudo crear/verificar el repositorio en GitHub.
+  pause
+  exit /b 1
+)
+
 git remote remove origin >nul 2>&1
 git remote add origin "%REMOTE_URL%"
 if errorlevel 1 (
@@ -43,7 +62,7 @@ if errorlevel 1 (
 )
 
 echo.
-echo Subiendo rama main...
+echo [1/2] Subiendo rama main...
 git push -u origin main
 if errorlevel 1 (
   echo.
