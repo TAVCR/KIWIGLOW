@@ -5,33 +5,35 @@ import type { ProductCategorySlug, WooProduct } from '../types';
 
 const DEFAULT_WA_NUMBER = '50600000000';
 const CONTACT_EMAIL = 'kiwiglowcr@gmail.com';
+const APP_BASE = (import.meta as any).env?.BASE_URL || '/';
+const withBase = (path: string) => `${APP_BASE}${path.replace(/^\/+/, '')}`;
 const HERO_IMAGES = [
-  '/cosma-model.jpeg',
-  '/hero-rotator/hero-fashion.jpeg',
-  '/hero-rotator/hero-fitness.png',
-  '/hero-rotator/hero-lifestyle.png',
+  withBase('/cosma-model.jpeg'),
+  withBase('/hero-rotator/hero-fashion.jpeg'),
+  withBase('/hero-rotator/hero-fitness.png'),
+  withBase('/hero-rotator/hero-lifestyle.png'),
 ];
 const HERO_SWITCH_MS = 7800;
 const HERO_TRANSITION_MS = 2200;
 const BRAND_LOGOS = [
-  { src: '/brand-logos/adidas.png', alt: 'Adidas' },
-  { src: '/brand-logos/amazon.png', alt: 'Amazon' },
-  { src: '/brand-logos/columbia.png', alt: 'Columbia' },
-  { src: '/brand-logos/crocs.png', alt: 'Crocs' },
-  { src: '/brand-logos/disney.png', alt: 'Disney' },
-  { src: '/brand-logos/gucci.png', alt: 'Gucci' },
-  { src: '/brand-logos/hm.png', alt: 'H&M' },
-  { src: '/brand-logos/lacoste.png', alt: 'Lacoste' },
-  { src: '/brand-logos/macys.png', alt: "Macy's" },
-  { src: '/brand-logos/nb.png', alt: 'New Balance' },
-  { src: '/brand-logos/oakley.png', alt: 'Oakley' },
-  { src: '/brand-logos/puma.png', alt: 'Puma' },
-  { src: '/brand-logos/sephora.png', alt: 'Sephora' },
-  { src: '/brand-logos/target.png', alt: 'Target' },
-  { src: '/brand-logos/calvin.png', alt: 'Calvin Klein' },
-  { src: '/brand-logos/bath.png', alt: 'Bath & Body Works' },
-  { src: '/brand-logos/tarjeta-kiwi.png', alt: 'Tarjeta Kiwi' },
-  { src: '/brand-logos/victoria.png', alt: "Victoria's Secret" },
+  { src: withBase('/brand-logos/adidas.png'), alt: 'Adidas' },
+  { src: withBase('/brand-logos/amazon.png'), alt: 'Amazon' },
+  { src: withBase('/brand-logos/columbia.png'), alt: 'Columbia' },
+  { src: withBase('/brand-logos/crocs.png'), alt: 'Crocs' },
+  { src: withBase('/brand-logos/disney.png'), alt: 'Disney' },
+  { src: withBase('/brand-logos/gucci.png'), alt: 'Gucci' },
+  { src: withBase('/brand-logos/hm.png'), alt: 'H&M' },
+  { src: withBase('/brand-logos/lacoste.png'), alt: 'Lacoste' },
+  { src: withBase('/brand-logos/macys.png'), alt: "Macy's" },
+  { src: withBase('/brand-logos/nb.png'), alt: 'New Balance' },
+  { src: withBase('/brand-logos/oakley.png'), alt: 'Oakley' },
+  { src: withBase('/brand-logos/puma.png'), alt: 'Puma' },
+  { src: withBase('/brand-logos/sephora.png'), alt: 'Sephora' },
+  { src: withBase('/brand-logos/target.png'), alt: 'Target' },
+  { src: withBase('/brand-logos/calvin.png'), alt: 'Calvin Klein' },
+  { src: withBase('/brand-logos/bath.png'), alt: 'Bath & Body Works' },
+  { src: withBase('/brand-logos/tarjeta-kiwi.png'), alt: 'Tarjeta Kiwi' },
+  { src: withBase('/brand-logos/victoria.png'), alt: "Victoria's Secret" },
 ];
 
 type CategoryFilter = 'all' | ProductCategorySlug;
@@ -673,7 +675,7 @@ export function StorefrontPage() {
           {/* Logo + subtitle */}
           <div className="mx-auto mt-10 flex max-w-sm flex-col items-center text-center">
             <img
-              src="/kiwi-glow-logo.png"
+              src={withBase('/kiwi-glow-logo.png')}
               alt="Kiwi Glow"
               className="h-[15.75rem] w-[15.75rem] object-contain drop-shadow-[0_4px_16px_rgba(45,90,30,0.18)] lg:h-[23.625rem] lg:w-[23.625rem]"
               loading="eager"
